@@ -8,16 +8,20 @@ import { X } from 'lucide-react';
  * وchildren محتوى النافذة.
  * آثار جانبية: نقل التركيز لأول عنصر قابل له، والاشتراك في keydown على window
  * (Escape للإغلاق وTab للحبس) مع إلغاء الاشتراك وإعادة التركيز عند الفك.
- * يعاد تشغيل الأثر كلما تغيّرت هوية onClose، فيُفضَّل تمرير دالة ثابتة. */
+ * الأثر يعمل مرة واحدة عند الفتح فقط؛ onClose محفوظة في ref حتى لا يعيد
+ * تغيّر هويتها (دالة سهمية inline) تشغيل الأثر فيسرق التركيز ويغلق الكيبورد. */
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  // أحدث onClose في ref: يستخدمها معالج المفاتيح دون أن تكون تبعية للأثر.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   useEffect(() => {
     // --- عند الفتح: حفظ عنصر التركيز الحالي ونقل التركيز لأول حقل أو زر ---
     const previouslyFocused = document.activeElement as HTMLElement | null;
     ref.current?.querySelector<HTMLElement>('input,select,textarea,button')?.focus();
     // --- معالج المفاتيح: Escape يغلق، وTab يدور داخل النافذة فقط ---
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { onClose(); return; }
+      if (e.key === 'Escape') { onCloseRef.current(); return; }
       if (e.key !== 'Tab' || !ref.current) return;
       // العناصر القابلة للتركيز داخل النافذة، دون المعطّلة منها.
       const focusables = [...ref.current.querySelectorAll<HTMLElement>(
@@ -35,7 +39,7 @@ export function Modal({ title, onClose, children }: { title: string; onClose: ()
       window.removeEventListener('keydown', onKey);
       previouslyFocused?.focus?.();
     };
-  }, [onClose]);
+  }, []);
   return (
     // النقر على الطبقة المعتمة يغلق، والنقر داخل النافذة لا يصل إليها.
     <div className="overlay" onClick={onClose}>
