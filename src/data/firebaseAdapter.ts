@@ -125,12 +125,26 @@ export class FirebaseAdapter implements DataAdapter {
     if (auth.currentUser) await authModule.sendEmailVerification(auth.currentUser);
   }
 
+  // تجديد رمز الهوية قسرًا حتى يحمل أحدث المطالبات (مثل email_verified بعد التحقق).
+  // بدون هذا يبقى الرمز القديم بلا تحقق، فترفض قواعد Firestore الحفظ رغم توثيق البريد.
+  private async forceTokenRefresh() {
+    const { auth } = await this.initAuth();
+    if (auth.currentUser) await auth.currentUser.getIdToken(true);
+  }
+
+  // هل الخطأ رفض صلاحيات من Firestore؟ يحدث غالبًا برمز هوية قديم قبل التحقق.
+  private isPermissionDenied(error: unknown) {
+    return (error as { code?: string })?.code === 'permission-denied';
+  }
+
   // إعادة تحميل بيانات المستخدم من Firebase لالتقاط تحقّق البريد حديثًا (شبكة).
   // يعيد AuthUser المحدّث أو null إن لم توجد جلسة.
   async refreshUser() {
     const { auth, authModule } = await this.initAuth();
     if (!auth.currentUser) return null;
     await authModule.reload(auth.currentUser);
+    // reload وحده لا يجدّد رمز الهوية؛ نجبر تجديده حتى ترى Firestore التحقق فورًا.
+    await auth.currentUser.getIdToken(true);
     const firebaseUser = auth.currentUser;
     return {
       uid: firebaseUser.uid,
@@ -144,15 +158,27 @@ export class FirebaseAdapter implements DataAdapter {
   // مستند غير موجود يعني طالبًا جديدًا فيُمرَّر emptyData. المخرج: دالة إلغاء الاشتراك.
   subscribe(userId: string, onData: (data: UserData) => void, onError?: () => void) {
     let unsubscribe = () => {};
-    // يُربط مستمع Firestore بعد اكتمال التهيئة الكسولة؛ فشل التهيئة يصل إلى onError.
-    this.initDb().then(({ db, firestoreModule }) => {
-      unsubscribe = firestoreModule.onSnapshot(
-        firestoreModule.doc(db, 'users', userId),
-        (snapshot) => onData(snapshot.exists() ? normalizeData(snapshot.data()) : emptyData()),
-        () => onError?.(),
-      );
-    }).catch(() => onError?.());
-    return () => unsubscribe();
+    let cancelled = false;
+    // ربط المستمع؛ عند رفض الصلاحيات نجدّد رمز الهوية مرة واحدة ونعيد الربط،
+    // لأن السبب الغالب رمز قديم صدر قبل التحقق من البريد في نفس الجلسة.
+    const attach = (retried: boolean) => {
+      this.initDb().then(({ db, firestoreModule }) => {
+        if (cancelled) return;
+        unsubscribe = firestoreModule.onSnapshot(
+          firestoreModule.doc(db, 'users', userId),
+          (snapshot) => onData(snapshot.exists() ? normalizeData(snapshot.data()) : emptyData()),
+          (error) => {
+            if (!retried && this.isPermissionDenied(error)) {
+              this.forceTokenRefresh()
+                .then(() => { if (!cancelled) attach(true); })
+                .catch(() => onError?.());
+            } else onError?.();
+          },
+        );
+      }).catch(() => onError?.());
+    };
+    attach(false);
+    return () => { cancelled = true; unsubscribe(); };
   }
 
   // حفظ بيانات الطالب كاملة في مستند users/{userId} (استبدال كامل، شبكة).
@@ -160,9 +186,14 @@ export class FirebaseAdapter implements DataAdapter {
   async save(userId: string, data: UserData) {
     const { db, firestoreModule } = await this.initDb();
     // JSON round-trip يحذف undefined حتى لا يرفض Firestore الحفظ.
-    await firestoreModule.setDoc(
-      firestoreModule.doc(db, 'users', userId),
-      JSON.parse(JSON.stringify(data)) as Record<string, unknown>,
-    );
+    const payload = JSON.parse(JSON.stringify(data)) as Record<string, unknown>;
+    try {
+      await firestoreModule.setDoc(firestoreModule.doc(db, 'users', userId), payload);
+    } catch (error) {
+      // رفض الصلاحيات غالبًا رمز هوية قديم قبل التحقق؛ نجدّده ونعيد المحاولة مرة واحدة.
+      if (!this.isPermissionDenied(error)) throw error;
+      await this.forceTokenRefresh();
+      await firestoreModule.setDoc(firestoreModule.doc(db, 'users', userId), payload);
+    }
   }
 }
