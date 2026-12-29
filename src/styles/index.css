@@ -248,7 +248,6 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 [dir="ltr"] .filter-badge { padding: 5px 12px 5px 6px; }
 /* زر إلغاء المرشح داخل الشارة: 28px فقط لأنه داخل عنصر أكبر، وهو أصغر من هدف اللمس المعتاد */
 .filter-clear { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: var(--teal-dark); cursor: pointer; }
-.timer-note { font-size: .85rem; margin: 10px 0 0; }
 .task-list { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .task-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
 .task-row:last-child { border-bottom: 0; }
