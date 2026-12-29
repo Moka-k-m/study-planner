@@ -13,7 +13,6 @@ export const settings = {
   reminderTask: (n: string, m: number) => `تسليم «${n}» بعد ${arabicMinutes(m)}`,
   clearDemo: 'مسح البيانات التجريبية والبدء من الصفر',
   clearDemoConfirm: 'هيتمسح كل اللي في الحساب التجريبي. متأكد؟',
-  settingsSaved: 'اتحفظت الإعدادات.',
   notifications: 'التنبيهات',
   dataSection: 'البيانات',
   account: 'الحساب',

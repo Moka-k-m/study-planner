@@ -15,7 +15,6 @@ export const common = {
   cancel: 'إلغاء',
   delete: 'احذف',
   edit: 'تعديل',
-  add: 'ضيف',
   searchResults: 'نتائج البحث',
   noResults: 'مفيش نتائج مطابقة.',
   errGeneric: 'حصلت مشكلة. حاول تاني.',

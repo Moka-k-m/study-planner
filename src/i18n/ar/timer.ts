@@ -20,5 +20,4 @@ export const timer = {
   breakDone: 'الاستراحة خلصت. يلا نكمل.',
   loggedMinutes: (m: number) => `اتسجلت ${arabicMinutes(m)} مذاكرة في إحصائياتك.`,
   pomodoroSettings: 'إعدادات المؤقت',
-  timerSettingsNote: 'دي نفس إعدادات المؤقت في الصفحتين؛ أي تعديل هنا ينعكس هناك على طول.',
 };
