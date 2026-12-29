@@ -1,0 +1,28 @@
+// نصوص صفحة المهام: البحث والفلتر والنموذج والحالات والأولويات والحذف.
+// عدّل نصوص هذا القسم هنا فقط، وبنفس المفتاح في ملف اللغة الأخرى (ar/tasks.ts وen/tasks.ts).
+export const tasks = {
+  searchTasks: 'Search your tasks only…',
+  subjectFilterActive: (n: string) => `Showing tasks: ${n}`,
+  clearFilter: 'Clear filter',
+  addTask: 'Add task',
+  editTask: 'Edit task',
+  taskTitle: 'Task title',
+  subject: 'Subject',
+  general: 'General (no subject)',
+  due: 'Due date',
+  status: 'Status',
+  priority: 'Priority',
+  stTodo: 'Not started',
+  stDoing: 'In progress',
+  stDone: 'Done',
+  prLow: 'Low',
+  prNormal: 'Normal',
+  prHigh: 'High',
+  all: 'All',
+  noTasks: 'No tasks here.',
+  noTasksHint: 'Add your first task and set its due date.',
+  overdue: 'Overdue',
+  deleteTaskTitle: 'Delete task?',
+  deleteConfirm: 'It will be deleted, and you can undo right after. Sure?',
+  errTitle: 'Enter the task title.',
+};

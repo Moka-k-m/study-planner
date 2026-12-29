@@ -1,0 +1,26 @@
+// نصوص مشتركة بين كل الصفحات: التنقل الرئيسي والبحث العام وأفعال الحفظ/الإلغاء/الحذف ونتائج البحث والتراجع وحالات التحميل وفشل الحفظ.
+// عدّل نصوص هذا القسم هنا فقط، وبنفس المفتاح في ملف اللغة الأخرى (ar/common.ts وen/common.ts).
+export const common = {
+  logout: 'Sign out',
+  dashboard: 'Today',
+  subjects: 'Subjects',
+  tasks: 'Tasks',
+  schedule: 'Schedule',
+  timer: 'Timer',
+  goals: 'Goals',
+  settings: 'Settings',
+  more: 'More',
+  search: 'Search subjects or tasks…',
+  save: 'Save',
+  cancel: 'Cancel',
+  delete: 'Delete',
+  edit: 'Edit',
+  add: 'Add',
+  searchResults: 'Search results',
+  noResults: 'No matching results.',
+  errGeneric: 'Something went wrong. Try again.',
+  undo: 'Undo',
+  deleted: 'Deleted.',
+  loading: 'Loading…',
+  saveError: 'We could not save right now. Check your connection and try again.',
+};

@@ -1,0 +1,25 @@
+// نصوص الهوية وشاشات الدخول وإنشاء الحساب وتفعيل البريد ورسائل أخطائها.
+// عدّل نصوص هذا القسم هنا فقط، وبنفس المفتاح في ملف اللغة الأخرى (ar/auth.ts وen/auth.ts).
+export const auth = {
+  appName: 'Zakerha Sah',
+  tagline: 'Your digital study notebook',
+  login: 'Sign in',
+  register: 'Create account',
+  email: 'Email',
+  password: 'Password',
+  loginBtn: 'Sign in',
+  registerBtn: 'Create account',
+  nameOptional: 'Your name (optional)',
+  greeting: (n: string) => `Hi, ${n}`,
+  demoMode: 'Local demo mode',
+  demoHint: 'Data stays on this device until Firebase is connected.',
+  verifyTitle: 'Verify your email',
+  verifyBody: 'We sent a verification link to your email. Open it, then come back.',
+  verifyResend: 'Resend link',
+  verifyCheck: "I've verified, let me in",
+  verifyDemo: 'Simulate clicking the verification link (demo)',
+  errEmail: 'Enter a valid email address.',
+  errPassword: 'Password must be at least 6 characters.',
+  errAuth: 'Wrong email or password.',
+  errExists: 'This email is already registered. Try signing in.',
+};
