@@ -13,17 +13,28 @@ import { createId } from '../domain/types';
 import { formatNumber } from '../domain/format';
 
 /**
- * صوت تنبيه قصير عند انتهاء مرحلة، عبر WebAudio مباشرة دون ملف صوتي.
- * بلا مدخلات ولا مخرجات؛ أثره الجانبي تشغيل نغمة 880 هرتز لمدّة 0.6 ثانية
- * بشدّة 0.15 — غيّر التردد والمدّة والشدّة هنا. إن منع المتصفح الصوت يُتجاهل الخطأ.
+ * صوت تنبيه واضح وعالٍ عند انتهاء مرحلة، عبر WebAudio مباشرة دون ملف صوتي.
+ * بلا مدخلات ولا مخرجات؛ أثره الجانبي أربع نبضات متناوبة التردد
+ * (880 ثم 1174 هرتز) على مدى نحو 2.5 ثانية بشدّة 0.5 مع غلاف صوتي
+ * (صعود وهبوط تدريجي) حتى لا يتشوّه الصوت — غيّر الترددات وعدد
+ * النبضات والشدّة هنا. إن منع المتصفح الصوت يُتجاهل الخطأ.
  */
 function beep() {
   try {
     const ctx = new AudioContext();
-    const osc = ctx.createOscillator(); const gain = ctx.createGain();
-    osc.frequency.value = 880; gain.gain.value = 0.15;
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.start(); osc.stop(ctx.currentTime + 0.6);
+    // أربع نبضات: كل نبضة 0.45 ثانية وبينها فاصل قصير، بترددين متناوبين.
+    [880, 1174, 880, 1174].forEach((freq, i) => {
+      const start = ctx.currentTime + i * 0.6;
+      const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      // غلاف: صعود سريع لشدّة 0.5 ثم هبوط تدريجي لآخر النبضة.
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(0.5, start + 0.03);
+      gain.gain.setValueAtTime(0.5, start + 0.32);
+      gain.gain.linearRampToValueAtTime(0, start + 0.45);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(start); osc.stop(start + 0.45);
+    });
   } catch { /* no audio */ }
 }
 
@@ -174,7 +185,6 @@ export function TimerPage() {
             <input type="number" min={1} max={12} value={settings.cycles}
               onChange={(e) => update((current) => ({ ...current, settings: { ...current.settings, cycles: Math.max(1, Number(e.target.value) || 4) } }))} /></label>
         </div>
-        <p className="muted timer-note">{text.timerSettingsNote}</p>
       </section>
     </div>
   );

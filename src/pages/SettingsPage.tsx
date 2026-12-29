@@ -103,7 +103,6 @@ export function SettingsPage() {
             <input type="number" min={1} max={12} value={settings.cycles}
               onChange={(e) => updateSettings({ cycles: Math.max(1, Math.min(12, Number(e.target.value) || 4)) })} /></label>
         </div>
-        <p className="muted">{text.timerSettingsNote}</p>
       </section>
       {/* الحساب: الاسم والبريد وشارة الوضع التجريبي، وزر تسجيل الخروج
           (أثره الجانبي إنهاء الجلسة عبر adapter.logout) */}
