@@ -10,6 +10,7 @@ import { useStore } from '../state/StoreProvider';
 import { adapter } from '../data';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { useToast } from '../components/Toast';
+import { NumberField } from '../components/NumberField';
 import { emptyData } from '../domain/types';
 
 /**
@@ -88,20 +89,20 @@ export function SettingsPage() {
         </label>
       </section>
       {/* أوقات البومودورو وحدودها: تركيز 1–180 دقيقة، استراحة 1–60، دورات 1–12.
-          الإدخال الفارغ أو غير الصالح يرجع لقيمة احتياطية (25/5/4 على الترتيب).
-          لتغيير حدّ عدّله هنا وفي min/max بالحقل، ووحّده مع صفحة المؤقّت. */}
+          NumberField يسمح بمسح الرقم كله أثناء الكتابة، ويقصّ القيمة داخل
+          الحدود عند الخروج من الحقل. لتغيير حدّ عدّله هنا ووحّده مع المؤقّت. */}
       <section className="card settings-card">
         <h2>{text.pomodoroSettings}</h2>
         <div className="form-3col">
           <label className="field"><span>{text.focusMin}</span>
-            <input type="number" min={1} max={180} value={settings.focusMin}
-              onChange={(e) => updateSettings({ focusMin: Math.max(1, Math.min(180, Number(e.target.value) || 25)) })} /></label>
+            <NumberField min={1} max={180} value={settings.focusMin}
+              onCommit={(focusMin) => updateSettings({ focusMin })} /></label>
           <label className="field"><span>{text.breakMin}</span>
-            <input type="number" min={1} max={60} value={settings.breakMin}
-              onChange={(e) => updateSettings({ breakMin: Math.max(1, Math.min(60, Number(e.target.value) || 5)) })} /></label>
+            <NumberField min={1} max={60} value={settings.breakMin}
+              onCommit={(breakMin) => updateSettings({ breakMin })} /></label>
           <label className="field"><span>{text.cycles}</span>
-            <input type="number" min={1} max={12} value={settings.cycles}
-              onChange={(e) => updateSettings({ cycles: Math.max(1, Math.min(12, Number(e.target.value) || 4)) })} /></label>
+            <NumberField min={1} max={12} value={settings.cycles}
+              onCommit={(cycles) => updateSettings({ cycles })} /></label>
         </div>
       </section>
       {/* الحساب: الاسم والبريد وشارة الوضع التجريبي، وزر تسجيل الخروج

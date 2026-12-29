@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { useStore } from '../state/StoreProvider';
 import { useToast } from '../components/Toast';
+import { NumberField } from '../components/NumberField';
 import { createId } from '../domain/types';
 import { formatNumber } from '../domain/format';
 
@@ -171,19 +172,19 @@ export function TimerPage() {
             </select></label>
         </div>
         {/* تعديل أوقات التركيز والاستراحة والدورات وحفظها فورًا في الإعدادات.
-            حدود الحقول المعروضة: تركيز 1–180، استراحة 1–60، دورات 1–12،
-            لكن التقييد البرمجي هنا للحد الأدنى 1 فقط، والإدخال الفارغ يرجع
-            لاحتياطي 25/5/4. وحّد أي تغيير للحدود مع صفحة الإعدادات. */}
+            حدود الحقول: تركيز 1–180، استراحة 1–60، دورات 1–12.
+            NumberField يسمح بمسح الرقم كله أثناء الكتابة، ويقصّ القيمة
+            داخل الحدود عند الخروج من الحقل. وحّد أي تغيير للحدود مع الإعدادات. */}
         <div className="form-3col">
           <label className="field"><span>{text.focusMin}</span>
-            <input type="number" min={1} max={180} value={settings.focusMin}
-              onChange={(e) => update((current) => ({ ...current, settings: { ...current.settings, focusMin: Math.max(1, Number(e.target.value) || 25) } }))} /></label>
+            <NumberField min={1} max={180} value={settings.focusMin}
+              onCommit={(focusMin) => update((current) => ({ ...current, settings: { ...current.settings, focusMin } }))} /></label>
           <label className="field"><span>{text.breakMin}</span>
-            <input type="number" min={1} max={60} value={settings.breakMin}
-              onChange={(e) => update((current) => ({ ...current, settings: { ...current.settings, breakMin: Math.max(1, Number(e.target.value) || 5) } }))} /></label>
+            <NumberField min={1} max={60} value={settings.breakMin}
+              onCommit={(breakMin) => update((current) => ({ ...current, settings: { ...current.settings, breakMin } }))} /></label>
           <label className="field"><span>{text.cycles}</span>
-            <input type="number" min={1} max={12} value={settings.cycles}
-              onChange={(e) => update((current) => ({ ...current, settings: { ...current.settings, cycles: Math.max(1, Number(e.target.value) || 4) } }))} /></label>
+            <NumberField min={1} max={12} value={settings.cycles}
+              onCommit={(cycles) => update((current) => ({ ...current, settings: { ...current.settings, cycles } }))} /></label>
         </div>
       </section>
     </div>

@@ -10,6 +10,7 @@ import { useStore } from '../state/StoreProvider';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyState } from '../components/EmptyState';
 import { Modal } from '../components/Modal';
+import { NumberField } from '../components/NumberField';
 import { ProgressBar } from '../components/ProgressBar';
 import { useToast } from '../components/Toast';
 import type { Goal, GoalKind } from '../domain/types';
@@ -134,8 +135,8 @@ export function GoalsPage() {
                 <input value={goalText} onChange={(e) => setGoalText(e.target.value)} autoFocus /></label>
             ) : (
               <label className="field"><span>{text.goalTarget}</span>
-                <input type="number" min={0.5} step={0.5} value={target}
-                  onChange={(e) => setTarget(Number(e.target.value))} /></label>
+                <NumberField min={0.5} step={0.5} value={target}
+                  onCommit={setTarget} /></label>
             )}
             <div className="form-actions">
               <button type="button" className="btn ghost" onClick={() => setAdding(false)}>{text.cancel}</button>
