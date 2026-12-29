@@ -320,6 +320,8 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
   border-radius: 18px; padding: 22px 24px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.35);
   border-top: 6px solid var(--teal);
 }
+/* حركة صعود النافذة من الأسفل على الموبايل (bottom sheet) */
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
 .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .modal-head h2 { margin: 0; }
 .confirm-body { color: var(--ink-soft); }
@@ -362,10 +364,18 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
   }
   .bottom-nav button.sel { background: var(--teal-soft); color: var(--teal-dark); }
   .status-chip { display: none; }
+  /* النوافذ على الموبايل: شيت ملتصق بالأسفل بعرض كامل، زوايا علوية فقط،
+     ويصعد بحركة من تحت؛ الحشو السفلي يراعي منطقة الأمان. */
+  .overlay { place-items: end stretch; padding: 0; }
+  .modal {
+    width: 100%; max-height: 92dvh; border-radius: 20px 20px 0 0;
+    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+    animation: sheet-up .28s ease-out;
+  }
 }
 /* إمكانية الوصول: من يفضّل تقليل الحركة تُلغى عنده كل الانتقالات */
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }
 
 /* إضافات لاحقة بعد قسم التجاوب (انتبه لترتيب التعاقب عند التعديل):
