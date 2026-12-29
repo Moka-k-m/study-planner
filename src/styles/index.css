@@ -1,0 +1,387 @@
+/* «ذاكرها صح» — ملف الأنماط الوحيد: هوية «دفتر المذاكرة» (ورق مسطّر وفواصل ملوّنة)، وضع فاتح فقط.
+   كيف تعدّله: لتغيير الهوية ابدأ بمتغيرات :root أسفل هذا التعليق، فمعظم الملف يستخدمها بالأسماء.
+   تنبيه: توجد ألوان ثابتة خارج المتغيرات (الأبيض #fff، تدرّجات التنبيه والخطر والسلاسل، لون زر التراجع
+   في الـtoast، وظل النافذة)؛ لتغيير الهوية بالكامل راجعها أيضًا ببحث عن # وrgba في هذا الملف.
+   الخط والمسافات ليست متغيرات: الخط الأساسي في body، والمسافات قيم px موزّعة على الأقسام.
+   الاتجاه: أغلب الخصائص منطقية (padding-inline وborder-inline-start وinset-inline وtext-align: start)
+   فتنعكس تلقائيًا بين RTL وLTR؛ الاستثناء الصريح الوحيد هو .filter-badge أسفل قسم المهام.
+   إمكانية الوصول: حدّ تركيز واضح عند التنقل بلوحة المفاتيح، أهداف لمس لا تقل غالبًا عن 44px،
+   وإيقاف الحركات عند prefers-reduced-motion في آخر الملف. لا توجد أنماط طباعة أو وضع داكن. */
+:root {
+  /* الخلفيات الورقية ولون النص الأساسي والباهت */
+  --paper: #fdfdfb;
+  --paper-2: #f4f7f5;
+  --ink: #17312e;
+  --ink-soft: #52706b;
+  /* اللون الرئيسي ودرجته الداكنة (للمرور/النص) والفاتحة (للخلفيات المميزة) */
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --teal-soft: #e0f2ef;
+  /* --line لحدود البطاقات والحقول، و--rule الأخف لخطوط التسطير وفواصل القوائم */
+  --line: #dce8e4;
+  --rule: #e3efec;
+  /* التنبيه/قيد التنفيذ، والخطر/التأخر والحذف */
+  --amber: #d97706;
+  --danger: #b91c1c;
+  /* انحناء البطاقات الموحّد، والظل الخفيف المشترك؛ الأزرار والحقول والنوافذ لها انحناءاتها الخاصة */
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(23, 49, 46, .05), 0 8px 24px -18px rgba(23, 49, 46, .25);
+}
+/* الأساسيات: احتساب الحشو والحدود داخل العرض، وتثبيت الوضع الفاتح لعناصر المتصفح */
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+/* الخط: IBM Plex Sans Arabic أولًا ثم بدائل النظام؛ الحجم الأساسي 16px وارتفاع سطر مريح للعربية */
+body {
+  margin: 0; background: var(--paper-2); color: var(--ink);
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px; line-height: 1.6;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+/* حدّ التركيز يظهر مع لوحة المفاتيح فقط، بلون رئيسي شفاف؛ لا تحذفه دون بديل واضح */
+:focus-visible { outline: 3px solid rgba(15, 118, 110, .45); outline-offset: 2px; border-radius: 6px; }
+/* سلّم العناوين: h1 لعنوان الصفحة، وh2 لعناوين البطاقات، وh3 للعناوين الفرعية */
+h1 { font-size: 1.7rem; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 1.08rem; margin: 0 0 14px; font-weight: 600; }
+h3 { font-size: .95rem; margin: 0 0 10px; font-weight: 600; }
+ul { list-style: none; margin: 0; padding: 0; }
+/* أدوات صغيرة مشتركة: تمدّد مرن، نص باهت، نص مساعد، تأخر، وعنوان تمهيدي فوق العنوان الرئيسي */
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--ink-soft); }
+small { color: var(--ink-soft); display: block; font-size: .82rem; }
+.overdue { color: var(--danger); font-weight: 600; }
+.eyebrow { color: var(--teal); font-weight: 600; margin: 0 0 2px; font-size: .9rem; }
+
+/* الأزرار والنماذج: الارتفاع الأدنى 44px مقصود كهدف لمس مريح (52px للزر الكبير)،
+   و10px هو انحناء الأزرار والحقول الموحّد هنا. الأنواع: primary أساسي، ghost محايد،
+   danger وdanger-ghost للحذف، link نصّي، وblock بعرض كامل. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 9px 18px; border-radius: 10px; border: 1px solid transparent;
+  background: transparent; font-weight: 600; text-decoration: none;
+}
+.btn.primary { background: var(--teal); color: #fff; }
+.btn.primary:hover { background: var(--teal-dark); }
+.btn.ghost { border-color: var(--line); background: #fff; }
+.btn.ghost:hover { border-color: var(--teal); color: var(--teal-dark); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.danger-ghost { border-color: #fecaca; color: var(--danger); background: #fff; }
+.btn.block { width: 100%; margin-top: 10px; }
+.btn.big { min-height: 52px; padding-inline: 30px; font-size: 1.05rem; }
+.btn.small { min-height: 44px; padding: 5px 12px; }
+.btn.link, .link { background: none; border: 0; color: var(--teal); font-weight: 600; min-height: 44px; }
+.link.start { text-align: start; }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-soft);
+  flex: none;
+}
+.icon-btn:hover { background: var(--teal-soft); color: var(--teal-dark); }
+/* حقل نموذج: عنوان فوق عنصر إدخال؛ ارتفاع الإدخال 46px، وعند التركيز حدّ رئيسي وهالة خفيفة */
+.field { display: block; margin-bottom: 14px; }
+.field > span { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+.field input, .field select, .select {
+  width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--line);
+  border-radius: 10px; background: #fff;
+}
+.field input:focus, .field select:focus { border-color: var(--teal); outline: 3px solid rgba(15,118,110,.2); }
+/* شبكات النماذج: عمودان أو ثلاثة بفجوات 12px */
+.form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.form-err { color: var(--danger); font-weight: 600; margin: 8px 0; }
+/* تنبيه أصفر ثابت الألوان (خارج المتغيرات) للرسائل التحذيرية داخل النماذج */
+.notice { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 14px; border-radius: 10px; }
+/* صف مفتاح تبديل: مربع اختيار 20px بلون رئيسي، والصف كله قابل للنقر بارتفاع لمس 44px */
+.switch-row { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.switch-row input { width: 20px; height: 20px; accent-color: var(--teal); }
+/* رقائق اختيار (تبويبات/مرشحات): .sel هي المختارة؛ انحناء 999px يعني شكل كبسولة كامل */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  min-height: 44px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fff; font-weight: 600; color: var(--ink-soft);
+}
+.chip.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
+/* صندوق بحث: الإطار على الحاوية والإدخال الداخلي بلا حدود، حتى تبدو الأيقونة جزءًا منه */
+.search-box {
+  display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line);
+  border-radius: 10px; padding-inline: 12px; min-height: 46px; color: var(--ink-soft);
+}
+.search-box input { border: 0; outline: 0; flex: 1; min-height: 44px; background: transparent; min-width: 0; }
+
+/* الدخول والتفعيل: صفحة بملء الشاشة بخلفية ورق مسطّر (خط كل 34px)، وبطاقة بعرض أقصى 430px
+   وشريط جانبي رئيسي 6px في جهة البداية ينعكس مع الاتجاه تلقائيًا. */
+.auth-page {
+  min-height: 100dvh; display: grid; place-items: center; padding: 20px;
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 100% 34px,
+    var(--paper);
+}
+.auth-card {
+  width: min(430px, 100%); background: #fff; border: 1px solid var(--line);
+  border-radius: 18px; padding: 30px 28px; box-shadow: var(--shadow);
+  border-inline-start: 6px solid var(--teal);
+}
+.auth-card.center { text-align: center; }
+.auth-brand { display: flex; gap: 14px; align-items: center; margin-bottom: 22px; }
+.auth-brand h1 { font-size: 1.55rem; }
+.auth-brand p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+.auth-tabs { margin-bottom: 18px; }
+.auth-tabs .chip { flex: 1; }
+.demo-box { margin-top: 22px; border-top: 1px dashed var(--line); padding-top: 16px; }
+.demo-box p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 6px; }
+.auth-lang { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.auth-lang button { background: none; border: 0; color: var(--ink-soft); min-height: 44px; font-weight: 600; }
+.auth-lang button.sel { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 4px; }
+.verify-icon { color: var(--teal); margin-inline: auto; }
+.verify-email { font-weight: 600; }
+
+/* الهيكل: شريط جانبي ثابت بعرض 248px كفواصل دفتر (عنصر التنقل المختار له شريط بداية 4px)،
+   ومحتوى مرن بجانبه. الشريط لاصق بارتفاع الشاشة؛ يختفي عند 860px ويحلّ محله الشريط السفلي. */
+.shell { display: flex; min-height: 100dvh; }
+.sidebar {
+  width: 248px; flex: none; background: var(--paper); border-inline-end: 1px solid var(--line);
+  padding: 22px 0 18px; display: flex; flex-direction: column; gap: 22px;
+  position: sticky; top: 0; height: 100dvh;
+}
+.brand { display: flex; gap: 11px; align-items: center; padding-inline: 20px; }
+.brand strong { display: block; font-size: 1.12rem; line-height: 1.3; }
+.brand small { font-size: .78rem; }
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; padding-inline-end: 14px; }
+.nav-item {
+  display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 10px 18px;
+  border: 0; background: transparent; font-weight: 600; color: var(--ink-soft);
+  border-start-end-radius: 12px; border-end-end-radius: 12px; text-align: start;
+  border-inline-start: 4px solid transparent;
+}
+.nav-item:hover { background: var(--paper-2); color: var(--ink); }
+.nav-item.sel { background: var(--teal-soft); color: var(--teal-dark); border-inline-start-color: var(--teal); }
+.sidebar-foot { margin-top: auto; padding-inline: 20px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.demo-badge { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.user-email { font-size: .82rem; color: var(--ink-soft); word-break: break-all; }
+.content { flex: 1; min-width: 0; }
+/* الشريط العلوي والمحتوى بنفس العرض الأقصى 1060px؛ لتوسيع التخطيط غيّره هنا وفي .page معًا */
+.topbar { padding: 16px 28px 0; max-width: 1060px; margin-inline: auto; }
+.bottom-nav { display: none; }
+
+/* تخطيط الصفحات العام: عمود بفجوات 20px وحشو سفلي 48px؛ .narrow للصفحات النصية/الإعدادات (640px).
+   رأس الصفحة .ruled تحته خطّان كتسطير الدفتر، والبطاقة .card هي الحاوية البيضاء الأساسية. */
+.page { max-width: 1060px; margin-inline: auto; padding: 14px 28px 48px; display: flex; flex-direction: column; gap: 20px; }
+.page.narrow { max-width: 640px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; }
+.page-head.ruled { border-bottom: 2px solid var(--teal); position: relative; }
+.page-head.ruled::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -7px; height: 1px; background: var(--line);
+}
+.head-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow);
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+
+/* لوحة اليوم: شارة سلسلة الأيام، وثلاث بطاقات إحصاء بخلفية مسطّرة (خط كل 28px)،
+   وقوائم خطة/مهام، ورسم أعمدة أسبوعي بارتفاع ثابت 150px، وأشرطة تقدم. */
+.streak {
+  display: flex; align-items: center; gap: 7px; background: #fff7ed; border: 1px solid #fed7aa;
+  color: #9a3412; border-radius: 999px; padding: 6px 14px; font-weight: 700;
+}
+.streak small { color: #9a3412; display: inline; font-weight: 600; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stat {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 20px; box-shadow: var(--shadow);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 28px; background-position: 0 12px;
+}
+.stat strong { font-size: 1.9rem; color: var(--teal-dark); display: block; line-height: 1.25; }
+.stat span { color: var(--ink-soft); font-size: .88rem; font-weight: 600; }
+.plan-list li, .task-mini li {
+  display: flex; align-items: center; gap: 12px; padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.plan-list li:last-child, .task-mini li:last-child { border-bottom: 0; }
+.tab-dot { width: 12px; height: 12px; border-radius: 3px; flex: none; background: var(--teal); }
+.tab-dot.inline { display: inline-block; width: 9px; height: 9px; margin-inline-end: 5px; }
+/* مربع إنجاز المهمة: هدف لمس 44px رغم صغر شكله البصري؛ .doing نصف ممتلئ كهرماني و.done ممتلئ رئيسي */
+.check {
+  width: 44px; height: 44px; flex: none; border-radius: 8px; border: 2px solid var(--line);
+  background: #fff; color: #fff; display: inline-flex; align-items: center; justify-content: center;
+}
+.check:hover { border-color: var(--teal); }
+.check.doing { border-color: var(--amber); }
+.check.doing .half { width: 12px; height: 12px; border-radius: 3px; background: var(--amber); }
+.check.done { background: var(--teal); border-color: var(--teal); }
+.chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 8px; }
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+.chart-bar { width: min(34px, 80%); background: var(--teal); border-radius: 6px 6px 2px 2px; min-height: 3px; }
+.chart-val { font-size: .75rem; color: var(--ink-soft); font-weight: 700; }
+.chart-label { font-size: .75rem; color: var(--ink-soft); }
+.goal-mini li { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.goal-mini li:last-child { border-bottom: 0; }
+/* شريط التقدم: العرض النسبي يأتي من الكود، والانتقال .4s يحرّكه عند التغيّر (يُلغى مع تقليل الحركة) */
+.progress { height: 9px; background: var(--teal-soft); border-radius: 999px; overflow: hidden; margin-top: 7px; }
+.progress-fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+
+/* المواد: شبكة مرنة (بطاقة 270px على الأقل ثم تتوزع)، ولكل بطاقة فاصل بداية 7px بلون المادة
+   عبر متغير --tab الذي يضعه الكود لكل عنصر، ويرجع للون الرئيسي عند غيابه. */
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.subject-card {
+  display: flex; align-items: center; gap: 6px; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+  border-inline-start: 7px solid var(--tab, var(--teal)); box-shadow: var(--shadow);
+}
+.subject-card strong { font-size: 1.08rem; }
+/* عيّنات ألوان المادة: مربعات لمس 44px، والمختارة بحدّ داكن وتكبير طفيف */
+.swatches { display: flex; gap: 9px; flex-wrap: wrap; }
+.swatch { width: 44px; height: 44px; border-radius: 10px; border: 3px solid transparent; }
+.swatch.sel { border-color: var(--ink); transform: scale(1.06); }
+
+/* المهام: صف مرشحات (بحث متمدّد وقائمة حالة)، وقائمة مهام بفواصل مسطّرة،
+   وشارة حالة تختفي على الشاشات الضيقة توفيرًا للمساحة (انظر التجاوب). */
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.filters .search-box { flex: 1 1 220px; }
+.filters .select { width: auto; flex: 0 1 210px; }
+.filter-badge { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 5px 6px 5px 12px; background: var(--teal-soft); color: var(--teal-dark); border-radius: 999px; font-size: .88rem; font-weight: 700; }
+/* الاستثناء الاتجاهي الصريح الوحيد: حشو شارة المرشح غير متماثل، فيُعكَس يدويًا في LTR */
+[dir="ltr"] .filter-badge { padding: 5px 12px 5px 6px; }
+/* زر إلغاء المرشح داخل الشارة: 28px فقط لأنه داخل عنصر أكبر، وهو أصغر من هدف اللمس المعتاد */
+.filter-clear { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: var(--teal-dark); cursor: pointer; }
+.timer-note { font-size: .85rem; margin: 10px 0 0; }
+.task-list { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.task-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.task-row:last-child { border-bottom: 0; }
+.task-row.done .task-title { text-decoration: line-through; color: var(--ink-soft); }
+.status-chip { font-size: .78rem; font-weight: 700; padding: 3px 11px; border-radius: 999px; background: var(--paper-2); color: var(--ink-soft); flex: none; }
+.status-chip.doing { background: #fff7ed; color: #9a3412; }
+.status-chip.done { background: var(--teal-soft); color: var(--teal-dark); }
+
+/* الجدول: سبعة أعمدة أيام تنقص إلى 4 ثم 2 مع ضيق الشاشة؛ عمود اليوم مميّز بحدّ رئيسي،
+   ولكل موعد فاصل بداية 5px بلون مادته عبر --tab كما في بطاقات المواد. */
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; align-items: start; }
+.day-col {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 12px; min-height: 120px;
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 30px; background-position: 0 44px;
+}
+.day-col.today { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft); }
+.day-col h3 { text-align: center; color: var(--ink-soft); }
+.day-col.today h3 { color: var(--teal-dark); }
+.slot {
+  position: relative; background: var(--paper); border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--tab, var(--teal)); border-radius: 10px;
+  padding: 9px 11px; margin-bottom: 9px;
+}
+.slot strong { display: block; font-size: .92rem; padding-inline-end: 22px; }
+/* زر حذف الموعد في ركنه العلوي بجهة النهاية، بهدف لمس 44px رغم صغر البطاقة */
+.slot-del { position: absolute; top: 0; inset-inline-end: 0; width: 44px; height: 44px; }
+
+/* المؤقت: حلقة SVG بقطر 220px تُدار -90 درجة لتبدأ من الأعلى، وسماكة خط 11،
+   والوقت في المنتصف بأرقام ثابتة العرض (tabular-nums) حتى لا يهتز أثناء العدّ. */
+.timer-card { text-align: center; }
+.timer-phase { font-weight: 700; color: var(--teal-dark); margin: 0 0 8px; }
+.timer-ring { position: relative; width: 220px; height: 220px; margin: 6px auto 14px; }
+.timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--teal-soft); stroke-width: 11; }
+.ring-fg { fill: none; stroke: var(--teal); stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
+.timer-time {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 3.1rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.timer-controls { display: flex; justify-content: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+.timer-card .field { text-align: start; }
+
+/* الأهداف والإعدادات: قائمة أهداف عمودية، وبطاقة إعدادات، وحقل قصير بعرض أقصى 260px */
+.goal-list { display: flex; flex-direction: column; gap: 14px; }
+.goal-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+/* دفع زر الحذف لجهة النهاية داخل صف إجراءات الهدف */
+.goal-actions .icon-btn { margin-inline-start: auto; }
+.settings-card { display: flex; flex-direction: column; gap: 6px; }
+.inline-field { max-width: 260px; margin-top: 8px; }
+
+/* الحالات الفارغة: ثلاثة خطوط كصفحة مسطّرة فارغة، أوسطها أقصر، ثم عنوان وتلميح وزر إجراء */
+.empty { text-align: center; padding: 30px 18px; }
+.empty-lines { width: 130px; margin: 0 auto 16px; display: flex; flex-direction: column; gap: 11px; }
+.empty-lines span { height: 2px; background: var(--line); border-radius: 2px; }
+.empty-lines span:nth-child(2) { width: 72%; margin-inline: auto; }
+.empty-title { font-weight: 700; margin: 0 0 4px; }
+.empty-hint { color: var(--ink-soft); margin: 0 0 16px; font-size: .93rem; }
+
+/* النوافذ والرسائل القصيرة: طبقة تعتيم فوق كل شيء (z-index 50) ونافذة بعرض أقصى 480px
+   وارتفاع أقصى 92dvh مع تمرير داخلي؛ الـtoast فوقها (60) وفوق الشريط السفلي على الموبايل. */
+.overlay {
+  position: fixed; inset: 0; background: rgba(23, 49, 46, .45);
+  display: grid; place-items: center; padding: 16px; z-index: 50;
+}
+.modal {
+  width: min(480px, 100%); max-height: 92dvh; overflow: auto; background: #fff;
+  border-radius: 18px; padding: 22px 24px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.35);
+  border-top: 6px solid var(--teal);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.modal-head h2 { margin: 0; }
+.confirm-body { color: var(--ink-soft); }
+/* موضع الـtoast: 86px من الأسفل حتى لا يغطي الشريط السفلي على الموبايل */
+.toast {
+  position: fixed; bottom: 86px; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: 92vw;
+  background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 18px; z-index: 60;
+  display: flex; gap: 16px; align-items: center; box-shadow: var(--shadow);
+}
+.toast-undo { background: none; border: 0; color: #5eead4; font-weight: 700; min-height: 44px; }
+
+/* التجاوب مع الشاشات — نقطتا تحوّل فقط، غيّرهما هنا:
+   1020px: الجدول الأسبوعي من 7 أعمدة إلى 4.
+   860px: يختفي الشريط الجانبي ويظهر شريط تنقل سفلي ثابت (أزرار 54px على الأقل مع مراعاة
+   منطقة الأمان في الأسفل)، وحشو سفلي أكبر للصفحة (110px) حتى لا يغطي الشريط المحتوى،
+   والشبكة الثنائية تصبح عمودًا واحدًا، والجدول عمودين، وشارة حالة المهمة تختفي.
+   لا توجد نقطة تحوّل أصغر؛ الشاشات الأضيق تعتمد على الالتفاف والشبكات المرنة أعلاه. */
+@media (max-width: 1020px) {
+  .week-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 860px) {
+  .sidebar { display: none; }
+  .page { padding: 12px 16px 110px; }
+  .topbar { padding: 14px 16px 0; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .stat { padding: 12px 13px; }
+  .stat strong { font-size: 1.35rem; }
+  .week-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-3col { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .bottom-nav {
+    display: flex; position: fixed; bottom: 0; inset-inline: 0; z-index: 40;
+    background: #fff; border-top: 1px solid var(--line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav button {
+    flex: 1; min-width: 0; min-height: 54px; border: 0; background: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: var(--ink-soft); font-size: .72rem; font-weight: 700; border-radius: 12px; padding: 4px 6px;
+  }
+  .bottom-nav button.sel { background: var(--teal-soft); color: var(--teal-dark); }
+  .status-chip { display: none; }
+}
+/* إمكانية الوصول: من يفضّل تقليل الحركة تُلغى عنده كل الانتقالات */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* إضافات لاحقة بعد قسم التجاوب (انتبه لترتيب التعاقب عند التعديل):
+   خلفية وردية ثابتة للمهام المتأخرة، وبطاقة ترحيب/بداية بشريط بداية رئيسي وقائمة مرقّمة. */
+.task-mini li.is-overdue, .task-row.is-overdue { background: #fef2f2; border-radius: 10px; padding-inline: 10px; }
+.onboarding { border-inline-start: 6px solid var(--teal); }
+.onboarding ol { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; }
+.onboarding li { padding-inline-start: 4px; }
+.onboarding .btn { margin-top: 14px; }
+
+/* قائمة «المزيد» على الموبايل: صفوف كبيرة واضحة بلا زحمة، بارتفاع لمس 56px */
+.more-menu { display: flex; flex-direction: column; gap: 8px; }
+.more-menu button {
+  display: flex; align-items: center; gap: 12px; min-height: 56px;
+  padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; font-weight: 700; text-align: start;
+}
+.more-menu button.sel { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal); }
+.span-full { grid-column: 1 / -1; }
