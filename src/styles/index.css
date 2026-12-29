@@ -27,12 +27,18 @@
   --radius: 14px;
   --shadow: 0 1px 2px rgba(23, 49, 46, .05), 0 8px 24px -18px rgba(23, 49, 46, .25);
 }
-/* الأساسيات: احتساب الحشو والحدود داخل العرض، وتثبيت الوضع الفاتح لعناصر المتصفح */
+/* الأساسيات: احتساب الحشو والحدود داخل العرض، وتثبيت الوضع الفاتح لعناصر المتصفح.
+   منع الانزياح الأفقي: overflow-x: clip على html وbody فلا تُسحب الصفحة يمينًا/يسارًا
+   مهما خرج عنصر عن العرض، وoverscroll-behavior يمنع مطّ الصفحة عند الحواف.
+   القاعدة على الموبايل: العروض نسب (% وminmax(0,1fr) وclamp) لا أرقام ثابتة،
+   والثابت فقط أهداف اللمس (44px) والأيقونات الصغيرة. */
 * { box-sizing: border-box; }
-html { color-scheme: light; }
+html { color-scheme: light; overflow-x: clip; }
+img, svg, video { max-width: 100%; }
 /* الخط: IBM Plex Sans Arabic أولًا ثم بدائل النظام؛ الحجم الأساسي 16px وارتفاع سطر مريح للعربية */
 body {
-  margin: 0; background: var(--paper-2); color: var(--ink);
+  margin: 0; max-width: 100%; overflow-x: clip; overscroll-behavior-x: none;
+  background: var(--paper-2); color: var(--ink);
   font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px; line-height: 1.6;
 }
@@ -41,7 +47,7 @@ button { cursor: pointer; }
 /* حدّ التركيز يظهر مع لوحة المفاتيح فقط، بلون رئيسي شفاف؛ لا تحذفه دون بديل واضح */
 :focus-visible { outline: 3px solid rgba(15, 118, 110, .45); outline-offset: 2px; border-radius: 6px; }
 /* سلّم العناوين: h1 لعنوان الصفحة، وh2 لعناوين البطاقات، وh3 للعناوين الفرعية */
-h1 { font-size: 1.7rem; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.35rem, 6vw, 1.7rem); overflow-wrap: anywhere; margin: 0; font-weight: 700; letter-spacing: -.01em; }
 h2 { font-size: 1.08rem; margin: 0 0 14px; font-weight: 600; }
 h3 { font-size: .95rem; margin: 0 0 10px; font-weight: 600; }
 ul { list-style: none; margin: 0; padding: 0; }
@@ -78,22 +84,22 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 }
 .icon-btn:hover { background: var(--teal-soft); color: var(--teal-dark); }
 /* حقل نموذج: عنوان فوق عنصر إدخال؛ ارتفاع الإدخال 46px، وعند التركيز حدّ رئيسي وهالة خفيفة */
-.field { display: block; margin-bottom: 14px; }
+.field { display: block; margin-bottom: 14px; min-width: 0; }
 .field > span { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
 .field input, .field select, .select {
-  width: 100%; min-height: 46px; padding: 9px 12px; border: 1px solid var(--line);
+  width: 100%; max-width: 100%; min-width: 0; min-height: 46px; padding: 9px 12px; border: 1px solid var(--line);
   border-radius: 10px; background: #fff;
 }
 .field input:focus, .field select:focus { border-color: var(--teal); outline: 3px solid rgba(15,118,110,.2); }
 /* شبكات النماذج: عمودان أو ثلاثة بفجوات 12px */
-.form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.form-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.form-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.form-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .form-err { color: var(--danger); font-weight: 600; margin: 8px 0; }
 /* تنبيه أصفر ثابت الألوان (خارج المتغيرات) للرسائل التحذيرية داخل النماذج */
 .notice { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 14px; border-radius: 10px; }
 /* صف مفتاح تبديل: مربع اختيار 20px بلون رئيسي، والصف كله قابل للنقر بارتفاع لمس 44px */
-.switch-row { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.switch-row { display: flex; align-items: center; gap: 10px; min-width: 0; overflow-wrap: anywhere; min-height: 44px; cursor: pointer; }
 .switch-row input { width: 20px; height: 20px; accent-color: var(--teal); }
 /* رقائق اختيار (تبويبات/مرشحات): .sel هي المختارة؛ انحناء 999px يعني شكل كبسولة كامل */
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -123,7 +129,7 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
   border-inline-start: 6px solid var(--teal);
 }
 .auth-card.center { text-align: center; }
-.auth-brand { display: flex; gap: 14px; align-items: center; margin-bottom: 22px; }
+.auth-brand { display: flex; gap: 14px; align-items: center; min-width: 0; overflow-wrap: anywhere; margin-bottom: 22px; }
 .auth-brand h1 { font-size: 1.55rem; }
 .auth-brand p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
 .auth-tabs { margin-bottom: 18px; }
@@ -134,17 +140,17 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 .auth-lang button { background: none; border: 0; color: var(--ink-soft); min-height: 44px; font-weight: 600; }
 .auth-lang button.sel { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 4px; }
 .verify-icon { color: var(--teal); margin-inline: auto; }
-.verify-email { font-weight: 600; }
+.verify-email { font-weight: 600; overflow-wrap: anywhere; }
 
 /* الهيكل: شريط جانبي ثابت بعرض 248px كفواصل دفتر (عنصر التنقل المختار له شريط بداية 4px)،
    ومحتوى مرن بجانبه. الشريط لاصق بارتفاع الشاشة؛ يختفي عند 860px ويحلّ محله الشريط السفلي. */
-.shell { display: flex; min-height: 100dvh; }
+.shell { display: flex; min-height: 100dvh; max-width: 100%; }
 .sidebar {
   width: 248px; flex: none; background: var(--paper); border-inline-end: 1px solid var(--line);
   padding: 22px 0 18px; display: flex; flex-direction: column; gap: 22px;
   position: sticky; top: 0; height: 100dvh;
 }
-.brand { display: flex; gap: 11px; align-items: center; padding-inline: 20px; }
+.brand { display: flex; gap: 11px; align-items: center; min-width: 0; overflow-wrap: anywhere; padding-inline: 20px; }
 .brand strong { display: block; font-size: 1.12rem; line-height: 1.3; }
 .brand small { font-size: .78rem; }
 .sidebar nav { display: flex; flex-direction: column; gap: 4px; padding-inline-end: 14px; }
@@ -159,14 +165,14 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 .sidebar-foot { margin-top: auto; padding-inline: 20px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .demo-badge { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
 .user-email { font-size: .82rem; color: var(--ink-soft); word-break: break-all; }
-.content { flex: 1; min-width: 0; }
+.content { flex: 1; min-width: 0; max-width: 100%; }
 /* الشريط العلوي والمحتوى بنفس العرض الأقصى 1060px؛ لتوسيع التخطيط غيّره هنا وفي .page معًا */
-.topbar { padding: 16px 28px 0; max-width: 1060px; margin-inline: auto; }
+.topbar { padding: 16px 28px 0; width: 100%; max-width: 1060px; margin-inline: auto; }
 .bottom-nav { display: none; }
 
 /* تخطيط الصفحات العام: عمود بفجوات 20px وحشو سفلي 48px؛ .narrow للصفحات النصية/الإعدادات (640px).
    رأس الصفحة .ruled تحته خطّان كتسطير الدفتر، والبطاقة .card هي الحاوية البيضاء الأساسية. */
-.page { max-width: 1060px; margin-inline: auto; padding: 14px 28px 48px; display: flex; flex-direction: column; gap: 20px; }
+.page { width: 100%; max-width: 1060px; margin-inline: auto; padding: 14px 28px 48px; display: flex; flex-direction: column; gap: 20px; }
 .page.narrow { max-width: 640px; }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; }
 .page-head.ruled { border-bottom: 2px solid var(--teal); position: relative; }
@@ -175,11 +181,11 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 }
 .head-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .card {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  min-width: 0; max-width: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
   padding: 20px 22px; box-shadow: var(--shadow);
 }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.row-between { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
 
 /* لوحة اليوم: شارة سلسلة الأيام، وثلاث بطاقات إحصاء بخلفية مسطّرة (خط كل 28px)،
    وقوائم خطة/مهام، ورسم أعمدة أسبوعي بارتفاع ثابت 150px، وأشرطة تقدم. */
@@ -188,16 +194,16 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
   color: #9a3412; border-radius: 999px; padding: 6px 14px; font-weight: 700;
 }
 .streak small { color: #9a3412; display: inline; font-weight: 600; }
-.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .stat {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  min-width: 0; overflow-wrap: anywhere; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
   padding: 16px 20px; box-shadow: var(--shadow);
   background-image: linear-gradient(var(--rule) 1px, transparent 1px);
   background-size: 100% 28px; background-position: 0 12px;
 }
 .stat strong { font-size: 1.9rem; color: var(--teal-dark); display: block; line-height: 1.25; }
 .stat span { color: var(--ink-soft); font-size: .88rem; font-weight: 600; }
-.plan-list li, .task-mini li {
+.plan-list li, .task-mini li { min-width: 0; overflow-wrap: anywhere;
   display: flex; align-items: center; gap: 12px; padding: 11px 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -214,7 +220,7 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 .check.doing .half { width: 12px; height: 12px; border-radius: 3px; background: var(--amber); }
 .check.done { background: var(--teal); border-color: var(--teal); }
 .chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 8px; }
-.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+.chart-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
 .chart-bar { width: min(34px, 80%); background: var(--teal); border-radius: 6px 6px 2px 2px; min-height: 3px; }
 .chart-val { font-size: .75rem; color: var(--ink-soft); font-weight: 700; }
 .chart-label { font-size: .75rem; color: var(--ink-soft); }
@@ -226,9 +232,9 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 
 /* المواد: شبكة مرنة (بطاقة 270px على الأقل ثم تتوزع)، ولكل بطاقة فاصل بداية 7px بلون المادة
    عبر متغير --tab الذي يضعه الكود لكل عنصر، ويرجع للون الرئيسي عند غيابه. */
-.subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 16px; }
 .subject-card {
-  display: flex; align-items: center; gap: 6px; background: #fff;
+  display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; background: #fff;
   border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
   border-inline-start: 7px solid var(--tab, var(--teal)); box-shadow: var(--shadow);
 }
@@ -241,15 +247,15 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 /* المهام: صف مرشحات (بحث متمدّد وقائمة حالة)، وقائمة مهام بفواصل مسطّرة،
    وشارة حالة تختفي على الشاشات الضيقة توفيرًا للمساحة (انظر التجاوب). */
 .filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.filters .search-box { flex: 1 1 220px; }
-.filters .select { width: auto; flex: 0 1 210px; }
+.filters .search-box { flex: 1 1 min(220px, 100%); min-width: 0; }
+.filters .select { width: auto; flex: 0 1 min(210px, 100%); min-width: 0; }
 .filter-badge { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 5px 6px 5px 12px; background: var(--teal-soft); color: var(--teal-dark); border-radius: 999px; font-size: .88rem; font-weight: 700; }
 /* الاستثناء الاتجاهي الصريح الوحيد: حشو شارة المرشح غير متماثل، فيُعكَس يدويًا في LTR */
 [dir="ltr"] .filter-badge { padding: 5px 12px 5px 6px; }
 /* زر إلغاء المرشح داخل الشارة: 28px فقط لأنه داخل عنصر أكبر، وهو أصغر من هدف اللمس المعتاد */
 .filter-clear { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: var(--teal-dark); cursor: pointer; }
 .task-list { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-.task-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.task-row { display: flex; align-items: center; gap: 12px; min-width: 0; overflow-wrap: anywhere; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
 .task-row:last-child { border-bottom: 0; }
 .task-row.done .task-title { text-decoration: line-through; color: var(--ink-soft); }
 .status-chip { font-size: .78rem; font-weight: 700; padding: 3px 11px; border-radius: 999px; background: var(--paper-2); color: var(--ink-soft); flex: none; }
@@ -258,9 +264,9 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 
 /* الجدول: سبعة أعمدة أيام تنقص إلى 4 ثم 2 مع ضيق الشاشة؛ عمود اليوم مميّز بحدّ رئيسي،
    ولكل موعد فاصل بداية 5px بلون مادته عبر --tab كما في بطاقات المواد. */
-.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; align-items: start; }
+.week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .day-col {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
   padding: 14px 12px; min-height: 120px;
   background-image: linear-gradient(var(--rule) 1px, transparent 1px);
   background-size: 100% 30px; background-position: 0 44px;
@@ -269,7 +275,7 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 .day-col h3 { text-align: center; color: var(--ink-soft); }
 .day-col.today h3 { color: var(--teal-dark); }
 .slot {
-  position: relative; background: var(--paper); border: 1px solid var(--line);
+  position: relative; min-width: 0; overflow-wrap: anywhere; background: var(--paper); border: 1px solid var(--line);
   border-inline-start: 5px solid var(--tab, var(--teal)); border-radius: 10px;
   padding: 9px 11px; margin-bottom: 9px;
 }
@@ -281,28 +287,28 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
    والوقت في المنتصف بأرقام ثابتة العرض (tabular-nums) حتى لا يهتز أثناء العدّ. */
 .timer-card { text-align: center; }
 .timer-phase { font-weight: 700; color: var(--teal-dark); margin: 0 0 8px; }
-.timer-ring { position: relative; width: 220px; height: 220px; margin: 6px auto 14px; }
+.timer-ring { position: relative; width: min(220px, 72vw); aspect-ratio: 1; margin: 6px auto 14px; }
 .timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring-bg { fill: none; stroke: var(--teal-soft); stroke-width: 11; }
 .ring-fg { fill: none; stroke: var(--teal); stroke-width: 11; stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
 .timer-time {
   position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: 3.1rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink);
+  font-size: clamp(2.2rem, 14vw, 3.1rem); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink);
 }
 .timer-controls { display: flex; justify-content: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
 .timer-card .field { text-align: start; }
 
 /* الأهداف والإعدادات: قائمة أهداف عمودية، وبطاقة إعدادات، وحقل قصير بعرض أقصى 260px */
 .goal-list { display: flex; flex-direction: column; gap: 14px; }
-.goal-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.goal-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; margin-top: 8px; }
 /* دفع زر الحذف لجهة النهاية داخل صف إجراءات الهدف */
 .goal-actions .icon-btn { margin-inline-start: auto; }
 .settings-card { display: flex; flex-direction: column; gap: 6px; }
-.inline-field { max-width: 260px; margin-top: 8px; }
+.inline-field { max-width: min(260px, 100%); margin-top: 8px; }
 
 /* الحالات الفارغة: ثلاثة خطوط كصفحة مسطّرة فارغة، أوسطها أقصر، ثم عنوان وتلميح وزر إجراء */
 .empty { text-align: center; padding: 30px 18px; }
-.empty-lines { width: 130px; margin: 0 auto 16px; display: flex; flex-direction: column; gap: 11px; }
+.empty-lines { width: min(130px, 60%); margin: 0 auto 16px; display: flex; flex-direction: column; gap: 11px; }
 .empty-lines span { height: 2px; background: var(--line); border-radius: 2px; }
 .empty-lines span:nth-child(2) { width: 72%; margin-inline: auto; }
 .empty-title { font-weight: 700; margin: 0 0 4px; }
@@ -326,7 +332,7 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 .confirm-body { color: var(--ink-soft); }
 /* موضع الـtoast: 86px من الأسفل حتى لا يغطي الشريط السفلي على الموبايل */
 .toast {
-  position: fixed; bottom: 86px; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: 92vw;
+  position: fixed; bottom: 86px; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: min(92vw, calc(100% - 24px)); overflow-wrap: anywhere;
   background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 18px; z-index: 60;
   display: flex; gap: 16px; align-items: center; box-shadow: var(--shadow);
 }
@@ -339,18 +345,28 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
    والشبكة الثنائية تصبح عمودًا واحدًا، والجدول عمودين، وشارة حالة المهمة تختفي.
    لا توجد نقطة تحوّل أصغر؛ الشاشات الأضيق تعتمد على الالتفاف والشبكات المرنة أعلاه. */
 @media (max-width: 1020px) {
-  .week-grid { grid-template-columns: repeat(4, 1fr); }
+  .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .sidebar { display: none; }
-  .page { padding: 12px 16px 110px; }
-  .topbar { padding: 14px 16px 0; }
-  .grid-2 { grid-template-columns: 1fr; }
-  .stats-row { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  /* حشو جانبي نسبي clamp بدل رقم ثابت، حتى تتسع الشاشات الضيقة جدًا */
+  .page { padding: 12px clamp(12px, 4vw, 16px) 110px; gap: clamp(14px, 4vw, 20px); }
+  .topbar { padding: 14px clamp(12px, 4vw, 16px) 0; }
+  .card { padding: clamp(14px, 4.5vw, 20px) clamp(14px, 4.5vw, 22px); }
+  .auth-page { padding: clamp(12px, 4vw, 20px); }
+  .auth-card { padding: clamp(20px, 6vw, 30px) clamp(16px, 5vw, 28px); }
+  .modal { padding-inline: clamp(16px, 5vw, 20px); }
+  .btn { max-width: 100%; }
+  .btn.big { padding-inline: clamp(18px, 8vw, 30px); }
+  .chip { max-width: 100%; overflow-wrap: anywhere; }
+  .bottom-nav { max-width: 100%; }
+  .bottom-nav button { overflow-wrap: anywhere; }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .stat { padding: 12px 13px; }
   .stat strong { font-size: 1.35rem; }
-  .week-grid { grid-template-columns: repeat(2, 1fr); }
-  .form-3col { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-3col { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .bottom-nav {
     display: flex; position: fixed; bottom: 0; inset-inline: 0; z-index: 40;
     background: #fff; border-top: 1px solid var(--line);
@@ -388,7 +404,7 @@ small { color: var(--ink-soft); display: block; font-size: .82rem; }
 /* قائمة «المزيد» على الموبايل: صفوف كبيرة واضحة بلا زحمة، بارتفاع لمس 56px */
 .more-menu { display: flex; flex-direction: column; gap: 8px; }
 .more-menu button {
-  display: flex; align-items: center; gap: 12px; min-height: 56px;
+  display: flex; align-items: center; gap: 12px; min-width: 0; overflow-wrap: anywhere; width: 100%; min-height: 56px;
   padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px;
   background: #fff; font-weight: 700; text-align: start;
 }
