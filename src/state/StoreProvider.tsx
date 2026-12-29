@@ -107,7 +107,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     saveTimer.current = window.setTimeout(() => {
       adapter.save(user.uid, nextData)
         .then(() => setSaveError(false))
-        .catch(() => setSaveError(true));
+        .catch(() => {
+          // إعادة محاولة واحدة بعد ثانيتين بأحدث نسخة قبل إظهار خطأ الحفظ،
+          // فقد يكون الفشل عابرًا (شبكة لحظية أو تجديد رمز الهوية).
+          window.setTimeout(() => {
+            adapter.save(user.uid, dataRef.current)
+              .then(() => setSaveError(false))
+              .catch(() => setSaveError(true));
+          }, 2000);
+        });
     }, 250);
   }, [user]);
 
