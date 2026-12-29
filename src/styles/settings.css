@@ -1,0 +1,5 @@
+/* شكل صفحة الإعدادات فقط (SettingsPage): بطاقة الإعدادات والحقول القصيرة. */
+/* الإعدادات: بطاقة عمودية وحقل قصير بعرض أقصى 260px */
+.settings-card { display: flex; flex-direction: column; gap: 6px; }
+.inline-field { max-width: min(260px, 100%); margin-top: 8px; }
+

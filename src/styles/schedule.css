@@ -1,0 +1,30 @@
+/* شكل صفحة الجدول فقط (SchedulePage): أعمدة الأيام وبطاقات المواعيد. */
+/* الجدول: سبعة أعمدة أيام تنقص إلى 4 ثم 2 مع ضيق الشاشة؛ عمود اليوم مميّز بحدّ رئيسي،
+   ولكل موعد فاصل بداية 5px بلون مادته عبر --tab كما في بطاقات المواد. */
+.week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.day-col {
+  min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 12px; min-height: 120px;
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 30px; background-position: 0 44px;
+}
+.day-col.today { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft); }
+.day-col h3 { text-align: center; color: var(--ink-soft); }
+.day-col.today h3 { color: var(--teal-dark); }
+.slot {
+  position: relative; min-width: 0; overflow-wrap: anywhere; background: var(--paper); border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--tab, var(--teal)); border-radius: 10px;
+  padding: 9px 11px; margin-bottom: 9px;
+}
+.slot strong { display: block; font-size: .92rem; padding-inline-end: 22px; }
+/* زر حذف الموعد في ركنه العلوي بجهة النهاية، بهدف لمس 44px رغم صغر البطاقة */
+.slot-del { position: absolute; top: 0; inset-inline-end: 0; width: 44px; height: 44px; }
+
+
+/* تجاوب الجدول: 7 أعمدة تنقص إلى 4 عند 1020px ثم عمودين عند 860px */
+@media (max-width: 1020px) {
+  .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

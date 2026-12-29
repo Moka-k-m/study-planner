@@ -1,0 +1,27 @@
+/* شكل صفحة المهام فقط (TasksPage): المرشحات وقائمة المهام وشارات الحالة. */
+/* المهام: صف مرشحات (بحث متمدّد وقائمة حالة)، وقائمة مهام بفواصل مسطّرة،
+   وشارة حالة تختفي على الشاشات الضيقة توفيرًا للمساحة (انظر التجاوب). */
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.filters .search-box { flex: 1 1 min(220px, 100%); min-width: 0; }
+.filters .select { width: auto; flex: 0 1 min(210px, 100%); min-width: 0; }
+.filter-badge { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 5px 6px 5px 12px; background: var(--teal-soft); color: var(--teal-dark); border-radius: 999px; font-size: .88rem; font-weight: 700; }
+/* الاستثناء الاتجاهي الصريح الوحيد: حشو شارة المرشح غير متماثل، فيُعكَس يدويًا في LTR */
+[dir="ltr"] .filter-badge { padding: 5px 12px 5px 6px; }
+/* زر إلغاء المرشح داخل الشارة: 28px فقط لأنه داخل عنصر أكبر، وهو أصغر من هدف اللمس المعتاد */
+.filter-clear { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: var(--teal-dark); cursor: pointer; }
+.task-list { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.task-row { display: flex; align-items: center; gap: 12px; min-width: 0; overflow-wrap: anywhere; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+.task-row:last-child { border-bottom: 0; }
+.task-row.done .task-title { text-decoration: line-through; color: var(--ink-soft); }
+.status-chip { font-size: .78rem; font-weight: 700; padding: 3px 11px; border-radius: 999px; background: var(--paper-2); color: var(--ink-soft); flex: none; }
+.status-chip.doing { background: #fff7ed; color: #9a3412; }
+.status-chip.done { background: var(--teal-soft); color: var(--teal-dark); }
+
+
+/* خلفية وردية ثابتة للمهام المتأخرة */
+.task-row.is-overdue { background: #fef2f2; border-radius: 10px; padding-inline: 10px; }
+
+/* تجاوب المهام على الموبايل: شارة الحالة تختفي توفيرًا للمساحة */
+@media (max-width: 860px) {
+  .status-chip { display: none; }
+}

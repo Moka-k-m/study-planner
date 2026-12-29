@@ -1,0 +1,45 @@
+/* شكل لوحة اليوم فقط (DashboardPage): سلسلة الأيام، الإحصاء، الرسم، الترحيب. */
+/* لوحة اليوم: شارة سلسلة الأيام، وثلاث بطاقات إحصاء بخلفية مسطّرة (خط كل 28px)،
+   وقوائم خطة/مهام، ورسم أعمدة أسبوعي بارتفاع ثابت 150px، وأشرطة تقدم. */
+.streak {
+  display: flex; align-items: center; gap: 7px; background: #fff7ed; border: 1px solid #fed7aa;
+  color: #9a3412; border-radius: 999px; padding: 6px 14px; font-weight: 700;
+}
+.streak small { color: #9a3412; display: inline; font-weight: 600; }
+.stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.stat {
+  min-width: 0; overflow-wrap: anywhere; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 20px; box-shadow: var(--shadow);
+  background-image: linear-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 100% 28px; background-position: 0 12px;
+}
+.stat strong { font-size: 1.9rem; color: var(--teal-dark); display: block; line-height: 1.25; }
+.stat span { color: var(--ink-soft); font-size: .88rem; font-weight: 600; }
+.task-mini li { min-width: 0; overflow-wrap: anywhere;
+  display: flex; align-items: center; gap: 12px; padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.task-mini li:last-child { border-bottom: 0; }
+.chart { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 8px; }
+.chart-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 5px; }
+.chart-bar { width: min(34px, 80%); background: var(--teal); border-radius: 6px 6px 2px 2px; min-height: 3px; }
+.chart-val { font-size: .75rem; color: var(--ink-soft); font-weight: 700; }
+.chart-label { font-size: .75rem; color: var(--ink-soft); }
+.goal-mini li { padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.goal-mini li:last-child { border-bottom: 0; }
+
+/* خلفية وردية ثابتة للمهام المتأخرة في اللوحة، وبطاقة ترحيب/بداية */
+.task-mini li.is-overdue { background: #fef2f2; border-radius: 10px; padding-inline: 10px; }
+.onboarding { border-inline-start: 6px solid var(--teal); }
+.onboarding ol { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; }
+.onboarding li { padding-inline-start: 4px; }
+.onboarding .btn { margin-top: 14px; }
+
+.span-full { grid-column: 1 / -1; }
+
+/* تجاوب لوحة اليوم على الموبايل: إحصاء أضيق */
+@media (max-width: 860px) {
+  .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .stat { padding: 12px 13px; }
+  .stat strong { font-size: 1.35rem; }
+}
