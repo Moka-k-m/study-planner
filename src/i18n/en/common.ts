@@ -15,7 +15,6 @@ export const common = {
   cancel: 'Cancel',
   delete: 'Delete',
   edit: 'Edit',
-  add: 'Add',
   searchResults: 'Search results',
   noResults: 'No matching results.',
   errGeneric: 'Something went wrong. Try again.',

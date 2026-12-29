@@ -19,5 +19,4 @@ export const timer = {
   breakDone: 'Break over. Back to it.',
   loggedMinutes: (m: number) => `${m} study ${m === 1 ? 'minute' : 'minutes'} logged to your stats.`,
   pomodoroSettings: 'Timer settings',
-  timerSettingsNote: 'These are the same timer settings on both pages; a change here shows there right away.',
 };

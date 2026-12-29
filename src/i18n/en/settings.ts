@@ -12,7 +12,6 @@ export const settings = {
   reminderTask: (n: string, m: number) => `"${n}" is due in ${m} ${m === 1 ? 'minute' : 'minutes'}`,
   clearDemo: 'Clear demo data and start fresh',
   clearDemoConfirm: 'Everything in the demo account will be deleted. Sure?',
-  settingsSaved: 'Settings saved.',
   notifications: 'Notifications',
   dataSection: 'Data',
   account: 'Account',
