@@ -52,7 +52,8 @@ export function AuthPage() {
               <input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
           )}
           <label className="field"><span>{text.email}</span>
-            <input type="email" dir="ltr" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
+            {/* تنظيف البريد أثناء الكتابة: بعض لوحات المفاتيح/الملء التلقائي تضيف مسافة أو علامة تنصيص مخفية فيرفضها المتصفح */}
+            <input type="email" dir="ltr" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value.replace(/[\s"'“”‘’]/g, ''))} required /></label>
           <label className="field"><span>{text.password}</span>
             <input type="password" dir="ltr" autoComplete={tab === 'register' ? 'new-password' : 'current-password'}
               value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
